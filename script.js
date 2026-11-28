@@ -77,6 +77,13 @@ function zeichneSpielfeld() {
   for (const feld of felder) {
     const kaestchen = document.createElement("div");
     kaestchen.className = "feld";
+
+    // Klick auf dieses Feld: aufdecken
+    kaestchen.addEventListener("click", function () {
+      feld.istAufgedeckt = true;               // in den Daten merken
+      kaestchen.classList.add("aufgedeckt");   // auf der Seite anzeigen
+    });
+
     spielfeld.appendChild(kaestchen);
   }
 }

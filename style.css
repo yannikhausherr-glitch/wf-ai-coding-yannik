@@ -50,3 +50,9 @@ button:hover {
 .feld:hover {
   background-color: #b5bfc9;
 }
+
+/* Aufgedecktes Feld: weiss, Mauszeiger wieder normal */
+.feld.aufgedeckt {
+  background-color: white;
+  cursor: default;
+}
