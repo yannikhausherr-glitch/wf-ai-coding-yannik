@@ -55,4 +55,9 @@ button:hover {
 .feld.aufgedeckt {
   background-color: white;
   cursor: default;
+  /* Zahl bzw. Mine in die Mitte des Felds */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
 }

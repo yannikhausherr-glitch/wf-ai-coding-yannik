@@ -38,3 +38,11 @@ Modus: Ask (Claude)
 Prompt: Wie sieht eine Funktion die die Felder in meinem Spielfeld aufdeckt?
 Ergebnis: Funktion welche die Felder aufdeckt.
 Korrektur: Ich habe den Code eingebaut und es hat alles funktioniert, ich habe nur die Farbe der aufgedeckten Felder angepasst.
+
+### #3 · Tag 1
+
+Ziel: Minen verteilen
+Modus: Ask (Claude)
+Prompt: Wie sieht eine Funktion aus, die mir die Minen in meinem Spielfeld verteilt?
+Ergebnis: Funktion welche die Minen verteilt.
+Korrektur: Ich habe das Bombensymbol angepasst

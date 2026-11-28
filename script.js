@@ -13,13 +13,13 @@ const neuesSpielKnopf = document.getElementById("knopf");
 // Zustand des Spiels
 let felder = [];        // Liste aller Feld-Objekte
 let spielLaeuft = false;
+let ersterKlick = true;  // wurde in diesem Spiel schon ein Feld angeklickt?
 
-// Startet ein neues Spiel
+// Startet ein neues Spiel (noch ohne Minen – die kommen beim ersten Klick)
 function starteNeuesSpiel() {
   erstelleFelder();
-  verteileMinen();
-  zaehleAlleNachbarn();
   zeichneSpielfeld();
+  ersterKlick = true;
   spielLaeuft = true;
   status.textContent = "Spiel läuft – Minen: " + anzahlMinen;
 }
@@ -40,14 +40,15 @@ function erstelleFelder() {
   }
 }
 
-// 2. Zufällig Minen verteilen, bis es genug sind
-function verteileMinen() {
+// 2. Zufällig Minen verteilen, aber nie auf «sicheresFeld» (das zuerst angeklickte Feld)
+function verteileMinen(sicheresFeld) {
   let gesetzt = 0;
   while (gesetzt < anzahlMinen) {
     const zufall = Math.floor(Math.random() * felder.length);
-    // Nur setzen, wenn dort noch keine Mine liegt
-    if (felder[zufall].hatMine === false) {
-      felder[zufall].hatMine = true;
+    const feld = felder[zufall];
+    // Nur setzen, wenn dort noch keine Mine liegt UND es nicht das erste Feld ist
+    if (feld.hatMine === false && feld !== sicheresFeld) {
+      feld.hatMine = true;
       gesetzt = gesetzt + 1;
     }
   }
@@ -80,8 +81,22 @@ function zeichneSpielfeld() {
 
     // Klick auf dieses Feld: aufdecken
     kaestchen.addEventListener("click", function () {
+      // Beim allerersten Klick: jetzt erst Minen verteilen und Nachbarn zählen
+      if (ersterKlick) {
+        verteileMinen(feld);
+        zaehleAlleNachbarn();
+        ersterKlick = false;
+      }
+
       feld.istAufgedeckt = true;               // in den Daten merken
       kaestchen.classList.add("aufgedeckt");   // auf der Seite anzeigen
+
+      // Mine oder Zahl anzeigen (bei 0 bleibt das Feld leer)
+      if (feld.hatMine) {
+        kaestchen.textContent = "💣";
+      } else if (feld.minenRundherum > 0) {
+        kaestchen.textContent = feld.minenRundherum;
+      }
     });
 
     spielfeld.appendChild(kaestchen);
