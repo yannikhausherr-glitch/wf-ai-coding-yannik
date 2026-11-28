@@ -1,21 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mein Projekt</title>
-  <link rel="stylesheet"
-        href="style.css">
-</head>
-<body>
-  <main>
-    <h1>Hallo!</h1>
-    <p>Das ist der Startpunkt für mein Projekt im Wahlfach «Programmieren lernen mit KI».</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minesweeper</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Minesweeper</h1>
+      <p id="status">Um ein neues Spiel zu starten klick bitte auf "Neues Spiel".</p>
 
-    <button id="knopf">Klick mich</button>
-    <p id="ausgabe">Noch nicht geklickt.</p>
-  </main>
+      <!-- Spielfeld: die Felder fügt script.js ein -->
+      <div id="spielfeld"></div>
 
-  <script src="script.js"></script>
-</body>
+      <button id="knopf">Neues Spiel</button>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
 </html>
