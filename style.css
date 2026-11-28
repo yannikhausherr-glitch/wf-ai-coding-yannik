@@ -29,3 +29,24 @@ button {
 button:hover {
   background-color: #e6c000;
 }
+
+/* Spielfeld: Gitter mit 8 Spalten, jede 40px breit */
+#spielfeld {
+  display: grid;
+  grid-template-columns: repeat(8, 40px);
+  gap: 2px;
+  margin: 16px 0;
+}
+
+/* Ein einzelnes verdecktes Feld */
+.feld {
+  width: 40px;
+  height: 40px;
+  background-color: #9aa5b1;
+  border: 1px solid #6b7682;
+  cursor: pointer;
+}
+
+.feld:hover {
+  background-color: #b5bfc9;
+}

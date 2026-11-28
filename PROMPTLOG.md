@@ -24,8 +24,11 @@ Korrektur: Was habe ich geprüft, geändert, verworfen?
 ## Einträge
 
 ### #1 · Tag 1
-Ziel:      
-Modus:     
-Prompt:    
-Ergebnis:  
-Korrektur: 
+Ziel:      Funktion erstellen um neues Spiel zu starten.
+Modus:     Ask (Claude)
+Prompt:    Wie sieht eine Funktion die ein neues Minesweeperfeld erstellt aus?
+Ergebnis:  Funktion welche ein neues Spiel startet.
+Korrektur: Ich habe den Code eingebaut und es hat alles funktioniert.
+
+
+
