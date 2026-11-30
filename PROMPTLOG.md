@@ -47,17 +47,20 @@ Prompt: Wie sieht eine Funktion aus, die mir die Minen in meinem Spielfeld verte
 Ergebnis: Funktion welche die Minen verteilt.
 Korrektur: Ich habe das Bombensymbol angepasst
 
-
 ### #1 · Tag 3
-Ziel:      Datenmodell prüfen
-Modus:     Ask
-Prompt:    Prüfe das Datenmodell in SPEC.md gegen meine User Stories …
-Ergebnis:  Der erste Klick kann momentan noch eine Mine sein.
+
+Ziel: Datenmodell prüfen
+Modus: Ask
+Prompt: Prüfe das Datenmodell in SPEC.md gegen meine User Stories …
+Ergebnis: Der erste Klick kann momentan noch eine Mine sein.
 Korrektur: Ich habe dies korrigiert.
 
 ### #… · Tag 3
-Ziel:      Die Funktionalität des Spiels hinzufügen
-Modus:     Agent (Plan → Umsetzen)
-Prompt:    Füge bitte die gesamten Spielfunktionen für ein richtiges Minesweeperspiel hinzu.
-Ergebnis:  Spiel funktioniert, aber es hat keine Anleitung
+
+Ziel: Die Funktionalität des Spiels hinzufügen
+Modus: Agent (Plan → Umsetzen)
+Prompt: Füge bitte die gesamten Spielfunktionen für ein richtiges Minesweeperspiel hinzu.
+Ergebnis: Spiel funktioniert, aber es hat keine Anleitung
 Korrektur: Anleitung hinzugefügt
+
+Mein Agent heute: Geholfen hat er die Funktionalitäten des Spiels einzubauen. Eingreifen musste ich damit keine überflüssigen Elemente eingebaut werden. Für Tag 4 nehme ich mit: …
