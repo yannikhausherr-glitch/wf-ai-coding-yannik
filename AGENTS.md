@@ -31,4 +31,5 @@ eines Einsteigers.
 - Keine Personendaten, Passwörter oder Schlüssel in Code, Kommentaren oder Beispieldaten.
 
 ## Eigene Regeln (ab Tag 3)
-<!-- Ergänzen Sie hier Regeln für Ihr Projekt, z. B. Farben, Begriffe, Spielregeln. -->
+- Felder stehen nur im Array felder in script.js.
+- Der erste Klick trifft nie eine Mine.

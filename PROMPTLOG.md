@@ -54,3 +54,10 @@ Modus:     Ask
 Prompt:    Prüfe das Datenmodell in SPEC.md gegen meine User Stories …
 Ergebnis:  Der erste Klick kann momentan noch eine Mine sein.
 Korrektur: Ich habe dies korrigiert.
+
+### #… · Tag 3
+Ziel:      Die Funktionalität des Spiels hinzufügen
+Modus:     Agent (Plan → Umsetzen)
+Prompt:    Füge bitte die gesamten Spielfunktionen für ein richtiges Minesweeperspiel hinzu.
+Ergebnis:  Spiel funktioniert, aber es hat keine Anleitung
+Korrektur: Anleitung hinzugefügt

@@ -14,7 +14,8 @@ Für alle, die in einer kurzen Pause ein einfaches Denkspiel im Browser spielen 
 - Als Spieler:in möchte ich mit einem Knopf ein neues Spiel starten, damit ich jederzeit von vorne beginnen kann.
 - Als Spieler:in möchte ich Felder per Klick aufdecken und sehen, wie viele Minen daneben liegen, damit ich überlegen kann, welches Feld sicher ist.
 - Als Spieler:in möchte ich, dass mein erster Klick nie eine Mine trifft, damit das Spiel nicht sofort vorbei ist.
-- Als Spieler:in möchte ich sehen, ob ich gewonnen oder verloren habe, damit ich weiss, wann das Spiel zu Ende ist. (noch offen)
+- Als Spieler:in möchte ich sehen, ob ich gewonnen oder verloren habe, damit ich weiss, wann das Spiel zu Ende ist.
+- Als Spieler:in möchte ich verdächtige Felder per Rechtsklick mit einer Flagge markieren, damit ich sie nicht aus Versehen aufdecke.
 
 ## Datenmodell
 Es gibt ein Objekt: das Feld. Das Spiel hat 64 Felder (8 × 8), alle in der Liste `felder`.
@@ -25,6 +26,7 @@ Es gibt ein Objekt: das Feld. Das Spiel hat 64 Felder (8 × 8), alle in der List
 | `spalte` | Zahl (0–7) | Spalte des Feldes |
 | `hatMine` | Wahr/Falsch | Liegt hier eine Mine? |
 | `istAufgedeckt` | Wahr/Falsch | Wurde das Feld aufgedeckt? |
+| `hatFlagge` | Wahr/Falsch | Ist das Feld mit einer Flagge markiert? |
 | `minenRundherum` | Zahl (0–8) | Anzahl Minen in den Nachbarfeldern |
 
 ```
@@ -32,6 +34,7 @@ Objekt: Feld · Zweck: ein Kästchen auf dem Spielfeld
 { zeile: 0, spalte: 3,
   hatMine: false,
   istAufgedeckt: true,
+  hatFlagge: false,
   minenRundherum: 2 }
 ```
 
@@ -40,34 +43,32 @@ Objekt: Feld · Zweck: ein Kästchen auf dem Spielfeld
 ```js
 const felder = [
   // aufgedeckt, zwei Minen in der Nähe
-  { zeile: 0, spalte: 3, hatMine: false, istAufgedeckt: true, minenRundherum: 2 },
-  // verdeckt, hier liegt eine Mine
-  { zeile: 0, spalte: 4, hatMine: true, istAufgedeckt: false, minenRundherum: 1 },
+  { zeile: 0, spalte: 3, hatMine: false, istAufgedeckt: true, hatFlagge: false, minenRundherum: 2 },
+  // verdeckt und mit Flagge markiert, hier liegt eine Mine
+  { zeile: 0, spalte: 4, hatMine: true, istAufgedeckt: false, hatFlagge: true, minenRundherum: 1 },
   // verdeckt, keine Mine in der Nähe
-  { zeile: 5, spalte: 6, hatMine: false, istAufgedeckt: false, minenRundherum: 0 }
+  { zeile: 5, spalte: 6, hatMine: false, istAufgedeckt: false, hatFlagge: false, minenRundherum: 0 }
 ];
 ```
 
 ## Datenkarte
 | Frage | Meine App |
 | --- | --- |
-| Welche Daten gibt es? | 64 Felder (Position, Mine, aufgedeckt, Minen rundherum) und die Einstellungen: 8 Zeilen, 8 Spalten, 10 Minen |
-| Welche Eingaben braucht es? | Klick auf «Neues Spiel» und Klick auf ein Feld |
-| Welche Entscheidungen werden getroffen? | Ist es der erste Klick? Hat das Feld eine Mine? Liegen Minen daneben? Noch offen: Ist das Spiel gewonnen oder verloren? |
-| Was wird wiederholt? | Felder anlegen, Minen verteilen (bis 10 gesetzt sind), Nachbarn zählen, Felder zeichnen |
+| Welche Daten gibt es? | 64 Felder (Position, Mine, aufgedeckt, Flagge, Minen rundherum) und die Einstellungen: 8 Zeilen, 8 Spalten, 10 Minen |
+| Welche Eingaben braucht es? | Klick auf «Neues Spiel», Linksklick auf ein Feld (aufdecken) und Rechtsklick auf ein Feld (Flagge) |
+| Welche Entscheidungen werden getroffen? | Ist es der erste Klick? Hat das Feld eine Mine? Liegen Minen daneben? Hat das Feld eine Flagge? Ist das Spiel gewonnen oder verloren? |
+| Was wird wiederholt? | Felder anlegen, Minen verteilen (bis 10 gesetzt sind), Nachbarn zählen, Felder zeichnen, leere Nachbarfelder aufdecken |
 | Was ist der Zustand? | `felder` (alle Felder), `spielLaeuft` (läuft ein Spiel?), `ersterKlick` (wurde noch kein Feld angeklickt?) |
-| Welche Ausgabe entsteht? | Spielfeld mit verdeckten und aufgedeckten Feldern (leer, Zahl oder 💣) und ein Statustext |
+| Welche Ausgabe entsteht? | Spielfeld mit verdeckten und aufgedeckten Feldern (leer, Zahl, 💣 oder 🚩) und ein Statustext (Minen übrig, gewonnen, verloren), bei Sieg Konfetti, bei Niederlage eine Explosion |
 
 ## Offene Fragen
-- Was passiert genau, wenn eine Mine getroffen wird (z. B. alle Minen zeigen, weitere Klicks sperren)?
-- Sollen leere Felder (0 Minen rundherum) ihre Nachbarn automatisch aufdecken?
-- Soll man verdächtige Felder mit einer Flagge markieren können?
+- Zurzeit keine.
 
 ## Nicht im Umfang
 - Kein Mehrspieler-Modus
 - Keine Benutzerkonten und keine Online-Rangliste
 - Keine Schwierigkeitsstufen (immer 8 × 8 Felder und 10 Minen)
-- Keine Töne und keine Animationen
+- Keine Töne
 
 ---
 

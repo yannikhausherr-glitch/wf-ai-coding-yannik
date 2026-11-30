@@ -45,6 +45,13 @@ button:hover {
   background-color: #9aa5b1;
   border: 1px solid #6b7682;
   cursor: pointer;
+  /* Zahl, Mine oder Flagge in die Mitte des Felds */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  /* Inhalt beim Klicken nicht markieren */
+  user-select: none;
 }
 
 .feld:hover {
@@ -55,9 +62,103 @@ button:hover {
 .feld.aufgedeckt {
   background-color: white;
   cursor: default;
-  /* Zahl bzw. Mine in die Mitte des Felds */
-  display: flex;
-  align-items: center;
-  justify-content: center;
+}
+
+/* Die Mine, die man getroffen hat: rot */
+.feld.getroffen {
+  background-color: #e53935;
+}
+
+/* Animation am Spielende: liegt über der ganzen Seite, blockiert aber keine Klicks */
+.animation {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Die grosse Meldung oben in der Mitte */
+.animation p {
+  width: fit-content;
+  margin: 24px auto;
+  padding: 16px 32px;
+  color: white;
+  font-size: 2rem;
   font-weight: bold;
+  animation: aufploppen 0.5s ease-out;
+}
+
+.animation.gewonnen p {
+  background-color: #2e7d32;
+}
+
+.animation.verloren p {
+  background-color: #c62828;
+}
+
+@keyframes aufploppen {
+  from {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+}
+
+/* Gewonnen: Konfetti startet knapp über dem oberen Rand und fällt */
+.animation.gewonnen span {
+  position: absolute;
+  top: -50px;
+  font-size: 1.75rem;
+  animation: fallen 3s linear forwards;
+}
+
+@keyframes fallen {
+  to {
+    transform: translateY(calc(100vh + 100px)) rotate(360deg);
+  }
+}
+
+/* Verloren: Explosion startet in der Mitte und fliegt auseinander */
+.animation.verloren span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 2rem;
+  animation: explodieren 1.5s ease-out forwards;
+}
+
+@keyframes explodieren {
+  to {
+    /* Ziel kommt für jedes Teil aus script.js */
+    transform: translate(var(--ziel-x), var(--ziel-y)) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Verloren: das Spielfeld wackelt kurz */
+#spielfeld.wackeln {
+  animation: wackeln 0.1s linear 6;
+}
+
+@keyframes wackeln {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+/* Weniger Bewegung im System eingestellt: nur die Meldung zeigen, ohne Bewegung */
+@media (prefers-reduced-motion: reduce) {
+  .animation span {
+    display: none;
+  }
+
+  .animation p,
+  #spielfeld.wackeln {
+    animation: none;
+  }
 }
