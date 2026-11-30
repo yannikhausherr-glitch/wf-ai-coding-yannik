@@ -46,3 +46,11 @@ Modus: Ask (Claude)
 Prompt: Wie sieht eine Funktion aus, die mir die Minen in meinem Spielfeld verteilt?
 Ergebnis: Funktion welche die Minen verteilt.
 Korrektur: Ich habe das Bombensymbol angepasst
+
+
+### #1 · Tag 3
+Ziel:      Datenmodell prüfen
+Modus:     Ask
+Prompt:    Prüfe das Datenmodell in SPEC.md gegen meine User Stories …
+Ergebnis:  Der erste Klick kann momentan noch eine Mine sein.
+Korrektur: Ich habe dies korrigiert.
