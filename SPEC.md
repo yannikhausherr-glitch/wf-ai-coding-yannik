@@ -18,12 +18,12 @@ Für alle, die in einer kurzen Pause ein einfaches Denkspiel im Browser spielen 
 - Als Spieler:in möchte ich verdächtige Felder per Rechtsklick mit einer Flagge markieren, damit ich sie nicht aus Versehen aufdecke.
 
 ## Datenmodell
-Es gibt ein Objekt: das Feld. Das Spiel hat 64 Felder (8 × 8), alle in der Liste `felder`.
+Es gibt ein Objekt: das Feld. Das Spiel hat 81 Felder (9 × 9), alle in der Liste `felder`.
 
 | Eigenschaft | Typ | Bedeutung |
 | --- | --- | --- |
-| `zeile` | Zahl (0–7) | Zeile des Feldes |
-| `spalte` | Zahl (0–7) | Spalte des Feldes |
+| `zeile` | Zahl (0–8) | Zeile des Feldes |
+| `spalte` | Zahl (0–8) | Spalte des Feldes |
 | `hatMine` | Wahr/Falsch | Liegt hier eine Mine? |
 | `istAufgedeckt` | Wahr/Falsch | Wurde das Feld aufgedeckt? |
 | `hatFlagge` | Wahr/Falsch | Ist das Feld mit einer Flagge markiert? |
@@ -38,7 +38,7 @@ Objekt: Feld · Zweck: ein Kästchen auf dem Spielfeld
   minenRundherum: 2 }
 ```
 
-**Beispieldaten** (drei von 64 Feldern)
+**Beispieldaten** (drei von 81 Feldern)
 
 ```js
 const felder = [
@@ -54,7 +54,7 @@ const felder = [
 ## Datenkarte
 | Frage | Meine App |
 | --- | --- |
-| Welche Daten gibt es? | 64 Felder (Position, Mine, aufgedeckt, Flagge, Minen rundherum) und die Einstellungen: 8 Zeilen, 8 Spalten, 10 Minen |
+| Welche Daten gibt es? | 81 Felder (Position, Mine, aufgedeckt, Flagge, Minen rundherum) und die Einstellungen: 9 Zeilen, 9 Spalten, 10 Minen |
 | Welche Eingaben braucht es? | Klick auf «Neues Spiel», Linksklick auf ein Feld (aufdecken) und Rechtsklick auf ein Feld (Flagge) |
 | Welche Entscheidungen werden getroffen? | Ist es der erste Klick? Hat das Feld eine Mine? Liegen Minen daneben? Hat das Feld eine Flagge? Ist das Spiel gewonnen oder verloren? |
 | Was wird wiederholt? | Felder anlegen, Minen verteilen (bis 10 gesetzt sind), Nachbarn zählen, Felder zeichnen, leere Nachbarfelder aufdecken |
@@ -67,7 +67,7 @@ const felder = [
 ## Nicht im Umfang
 - Kein Mehrspieler-Modus
 - Keine Benutzerkonten und keine Online-Rangliste
-- Keine Schwierigkeitsstufen (immer 8 × 8 Felder und 10 Minen)
+- Keine Schwierigkeitsstufen (immer 9 × 9 Felder und 10 Minen)
 - Keine Töne
 
 ---
