@@ -30,10 +30,10 @@ button:hover {
   background-color: #e6c000;
 }
 
-/* Spielfeld: Gitter mit 8 Spalten, jede 40px breit */
+/* Spielfeld: Gitter mit 9 Spalten, jede 40px breit */
 #spielfeld {
   display: grid;
-  grid-template-columns: repeat(8, 40px);
+  grid-template-columns: repeat(9, 40px);
   gap: 2px;
   margin: 16px 0;
 }

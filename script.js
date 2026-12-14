@@ -1,8 +1,8 @@
 // script.js – das Verhalten der Seite
 
 // Einstellungen
-const zeilen = 8;
-const spalten = 8;
+const zeilen = 9;
+const spalten = 9;
 const anzahlMinen = 10;
 
 // Elemente aus index.html holen
@@ -25,7 +25,7 @@ function starteNeuesSpiel() {
   zeigeMinenZaehler();
 }
 
-// 1. 64 leere Feld-Objekte anlegen
+// 1. 81 leere Feld-Objekte anlegen
 function erstelleFelder() {
   felder = [];
   for (let zeile = 0; zeile < zeilen; zeile = zeile + 1) {
@@ -43,7 +43,7 @@ function erstelleFelder() {
 }
 
 // 2. Zufällig Minen verteilen, aber nie auf «sicheresFeld» (das zuerst angeklickte Feld)
-function verteileMinen(sicheresFeld) {
+function verteileMinen(felder, sicheresFeld) {
   let gesetzt = 0;
   while (gesetzt < anzahlMinen) {
     const zufall = Math.floor(Math.random() * felder.length);
@@ -57,10 +57,10 @@ function verteileMinen(sicheresFeld) {
 }
 
 // 3. Für jedes Feld die Minen in den Nachbarfeldern zählen
-function zaehleAlleNachbarn() {
+function zaehleAlleNachbarn(felder) {
   for (const feld of felder) {
     let anzahl = 0;
-    for (const nachbar of holeNachbarn(feld)) {
+    for (const nachbar of holeNachbarn(felder, feld)) {
       if (nachbar.hatMine) {
         anzahl = anzahl + 1;
       }
@@ -70,7 +70,7 @@ function zaehleAlleNachbarn() {
 }
 
 // Gibt eine Liste mit allen Nachbarn eines Feldes zurück
-function holeNachbarn(feld) {
+function holeNachbarn(felder, feld) {
   const nachbarn = [];
   for (const anderes of felder) {
     // Nachbar = höchstens 1 Zeile und 1 Spalte entfernt (aber nicht das Feld selbst)
@@ -100,7 +100,12 @@ function zeichneSpielfeld() {
     // Rechtsklick: Flagge setzen oder entfernen
     kaestchen.addEventListener("contextmenu", function (ereignis) {
       ereignis.preventDefault();   // das Browser-Menü nicht öffnen
+      if (spielLaeuft === false || feld.istAufgedeckt) {
+        return;
+      }
       wechsleFlagge(feld);
+      zeigeFeld(feld);
+      zeigeMinenZaehler();
     });
 
     spielfeld.appendChild(kaestchen);
@@ -134,8 +139,8 @@ function klickeFeld(feld) {
 
   // Beim allerersten Klick: jetzt erst Minen verteilen und Nachbarn zählen
   if (ersterKlick) {
-    verteileMinen(feld);
-    zaehleAlleNachbarn();
+    verteileMinen(felder, feld);
+    zaehleAlleNachbarn(felder);
     ersterKlick = false;
   }
 
@@ -148,40 +153,39 @@ function klickeFeld(feld) {
     return;
   }
 
-  deckeFeldAuf(feld);
+  const aufgedeckteFelder = deckeFeldAuf(felder, feld);
+  for (const aufgedecktesFeld of aufgedeckteFelder) {
+    zeigeFeld(aufgedecktesFeld);
+  }
 
-  if (pruefeGewonnen()) {
+  if (pruefeGewonnen(felder)) {
     beendeSpiel("Gewonnen! Du hast alle Felder ohne Mine aufgedeckt.");
     zeigeGewinnAnimation();
   }
 }
 
 // 7. Feld aufdecken – leere Felder decken auch ihre Nachbarn auf
-function deckeFeldAuf(feld) {
+function deckeFeldAuf(felder, feld, aufgedeckteFelder = []) {
   // Hier stoppen, damit kein Feld zweimal drankommt
   if (feld.istAufgedeckt || feld.hatFlagge) {
-    return;
+    return aufgedeckteFelder;
   }
 
   feld.istAufgedeckt = true;   // in den Daten merken
-  zeigeFeld(feld);             // auf der Seite anzeigen
+  aufgedeckteFelder.push(feld);
 
   // Keine Mine rundherum: die Funktion ruft sich für jeden Nachbarn selbst auf
   if (feld.minenRundherum === 0) {
-    for (const nachbar of holeNachbarn(feld)) {
-      deckeFeldAuf(nachbar);
+    for (const nachbar of holeNachbarn(felder, feld)) {
+      deckeFeldAuf(felder, nachbar, aufgedeckteFelder);
     }
   }
+  return aufgedeckteFelder;
 }
 
 // 8. Flagge setzen oder wieder entfernen
 function wechsleFlagge(feld) {
-  if (spielLaeuft === false || feld.istAufgedeckt) {
-    return;
-  }
   feld.hatFlagge = !feld.hatFlagge;   // aus true wird false und umgekehrt
-  zeigeFeld(feld);
-  zeigeMinenZaehler();
 }
 
 // 9. Im Status anzeigen, wie viele Minen noch nicht markiert sind
@@ -196,7 +200,7 @@ function zeigeMinenZaehler() {
 }
 
 // 10. Gewonnen ist, wenn kein Feld ohne Mine mehr verdeckt ist
-function pruefeGewonnen() {
+function pruefeGewonnen(felder) {
   for (const feld of felder) {
     if (feld.hatMine === false && feld.istAufgedeckt === false) {
       return false;
